@@ -1,4 +1,4 @@
-const API_KEY = "8a8bab2bd76249cf920db3f72000e4e2";
+const API_KEY = "e395f3cb3dcb4ed481309bc0c98f9869";
 
 const gamesContainer = document.getElementById("gamesContainer");
 const message = document.getElementById("message");
