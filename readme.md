@@ -48,12 +48,3 @@ Actualmente, la aplicación funciona de forma desacoplada consumiendo un servici
 2. Asegúrate de contar con una API Key válida en la constante `API_KEY` al inicio del archivo `index.js`.
 3. Para evitar restricciones locales de navegación o bloqueos de políticas de origen, se recomienda levantar el proyecto utilizando un servidor local.
    * Si utilizas **VS Code**, puedes usar la extensión **Live Server**.
-   * Alternativamente, desde la terminal en la carpeta del proyecto puedes ejecutar:
-```bash
-     npx http-server
-     ```
-     o con Python:
-```bash
-     python -m http.server 8000
-     ```
-4. Abre el navegador en la dirección local indicada (normalmente `http://localhost:5500` o `http://localhost:8000`).
