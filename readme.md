@@ -48,3 +48,6 @@ Actualmente, la aplicación funciona de forma desacoplada consumiendo un servici
 2. Asegúrate de contar con una API Key válida en la constante `API_KEY` al inicio del archivo `index.js`.
 3. Para evitar restricciones locales de navegación o bloqueos de políticas de origen, se recomienda levantar el proyecto utilizando un servidor local.
    * Si utilizas **VS Code**, puedes usar la extensión **Live Server**.
+ Autores
+Alejandro Trujillo 
+Jose David Toro Palacio
