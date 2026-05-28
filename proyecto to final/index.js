@@ -1,6 +1,6 @@
-// 🚨 CONFIGURACIÓN DE CREDENCIALES DE TWITCH
-const TWITCH_CLIENT_ID = "69mb0qfxt2g943lv5a7jm0hp5orcqh"; // Tu ID real
-const TWITCH_CLIENT_SECRET = "ldhz27zyw6l06cy8ps6qd32e3o1t4s"; // Reemplaza esto con tu Secret
+//  CONFIGURACIÓN DE CREDENCIALES DE TWITCH
+const TWITCH_CLIENT_ID = "69mb0qfxt2g943lv5a7jm0hp5orcqh"; //  ID real
+const TWITCH_CLIENT_SECRET = "ldhz27zyw6l06cy8ps6qd32e3o1t4s"; //  Secret
 
 // ELEMENTOS DEL DOM CAPTURADOS
 const gamesContainer = document.getElementById("gamesContainer");
@@ -21,7 +21,7 @@ let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let accessToken = ""; 
 
 
-// GENERACIÓN DEL TOKEN DE ACCESO DE TWITCH (OAUTH 2.0)
+// GENERACIÓN DEL TOKEN DE ACCESO DE TWITCH (OAUTH 2.0) 
 async function getTwitchAuthToken() {
   try {
     const authUrl = `https://id.twitch.tv/oauth2/token?client_id=${TWITCH_CLIENT_ID}&client_secret=${TWITCH_CLIENT_SECRET}&grant_type=client_credentials`;
@@ -41,7 +41,7 @@ async function getTwitchAuthToken() {
 }
 
 
-// FETCH API (Consumo Asíncrono Avanzado de IGDB - Twitch) 
+//  FETCH API (Consumo Asíncrono Avanzado de IGDB - Twitch) 
 async function loadGames(search = "") {
   try {
     message.innerHTML = `
@@ -96,7 +96,7 @@ async function loadGames(search = "") {
 }
 
 
-// MANIPULACIÓN DEL DOM: RENDERIZADO DINÁMICO 
+//  MANIPULACIÓN DEL DOM: RENDERIZADO DINÁMICO DE LA TIENDA 
 function renderGames(games) {
   gamesContainer.innerHTML = "";
 
@@ -110,11 +110,14 @@ function renderGames(games) {
     const ratingStar = game.rating ? (game.rating / 20).toFixed(1) : "4.5";
     const price = (game.id % 30) + 29; 
 
+    // SOLUCIÓN AL ESPACIO EN TIENDA: Evita que se rompan las comillas en los atributos data
+    const cleanName = game.name.replace(/"/g, '&quot;');
+
     const card = document.createElement("div");
     card.classList.add("game-card");
 
     card.innerHTML = `
-      <img src="${imageUrl}" alt="${game.name}">
+      <img src="${imageUrl}" alt="${cleanName}">
       <div class="game-info">
         <h3>${game.name}</h3>
         <p class="rating">⭐ ${ratingStar}</p>
@@ -122,7 +125,7 @@ function renderGames(games) {
         <p class="price">$${price}.99 USD</p>
         <button class="btn-add-cart" 
                 data-id="${game.id}" 
-                data-name="${game.name}" 
+                data-name="${cleanName}" 
                 data-price="${price}.99" 
                 data-img="${imageUrl}">
           Comprar
@@ -163,7 +166,7 @@ searchBtn.addEventListener("click", () => {
 });
 
 
-// GESTIÓN DEL CARRITO DE COMPRAS 
+//  GESTIÓN INTERNA DEL CARRITO DE COMPRAS 
 function updateCartBadge() {
   const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
   cartCount.textContent = totalItems;
@@ -188,6 +191,8 @@ function addToCart(e) {
   alert(`"${name}" agregado al carrito.`);
 }
 
+
+// PINTAR EL CARRITO CON PROTECCIÓN DE ESPACIOS VISUALES (REDISEÑADO) 
 function renderCart() {
   cartItemsContainer.innerHTML = "";
   
@@ -205,11 +210,13 @@ function renderCart() {
 
     const row = document.createElement("div");
     row.classList.add("cart-item");
+    
+    // Nueva estructura con clases CSS para amarrar el tamaño del texto y de la imagen
     row.innerHTML = `
-      <img src="${item.img}" alt="${item.name}">
-      <div class="cart-item-info">
+      <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+      <div class="cart-item-details">
         <h4>${item.name}</h4>
-        <p>$${item.price} x ${item.quantity}</p>
+        <p class="cart-item-price">$${item.price} x ${item.quantity}</p>
       </div>
       <button class="btn-remove" data-id="${item.id}">❌</button>
     `;
@@ -254,7 +261,7 @@ checkoutBtn.addEventListener("click", () => {
 });
 
 
-//  ARRANQUE DE LA APLICACIÓN 
+// ARRANQUE COMPLETO DE LA APLICACIÓN 
 async function initApp() {
   await getTwitchAuthToken();
   await loadGames();
